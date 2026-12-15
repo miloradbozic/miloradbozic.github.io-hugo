@@ -1,6 +1,6 @@
 +++
 title = "What I learned as the first in-house engineer"
-description = "Almost three years of taking a codebase back from an agency, growing a team around it, and slowly turning a monolith into something calmer"
+description = "Four years of taking a codebase back from an agency, growing a team around it, and slowly turning a monolith into something calmer"
 date = "2017-12-17T17:00:00+01:00"
 menu = ""
 draft = false
@@ -13,13 +13,10 @@ tags = ["career", "architecture", "teams", "distributed-systems"]
 
 +++
 
-At the end of this month I'm leaving HolaLuz. I joined when the company was small and its software
-was built by an external agency. I was the first engineer hired to own it in-house. When I leave,
-there's a team of developers, a CI pipeline, infrastructure as code, and a system that fails in
-smaller and more boring ways than it used to.
+I left HolaLuz at the end of 2017. I joined when the company was small and its software
+was built by an external agency. I was the first engineer hired to own it in-house. When I left, there was a team of developers, a CI pipeline, infrastructure as code, and a system that failed in smaller and more boring ways than it used to.
 
-This is not a goodbye post, it's notes for myself on what I would tell someone starting in the
-same position.
+These are notes on what I would tell someone starting in the same position.
 
 ## 1. Move the code before you change it
 
@@ -61,8 +58,7 @@ minutes, and if it isn't, we'll know."
 ## 4. Make every job safe to run twice
 
 Once things run on queues, things run twice. Messages get redelivered, workers die halfway,
-someone clicks "retry" in a panic. I wrote about this with the [invoice
-fan-out](/blog/invoice-fan-out-sqs/) and the [OAuth token
+someone clicks "retry" in a panic. I describe this in the posts on the [invoice fan-out](/blog/invoice-fan-out-sqs/) and the [OAuth token
 keep-alive](/blog/oauth2-token-keepalive-laravel-scheduler/), and it's the single most useful habit
 I picked up here. Upserts instead of inserts, natural keys instead of generated ones, a cheap lock
 in front of expensive work.
@@ -89,9 +85,8 @@ weak at, and then writing things down so I wasn't a bottleneck. Code review, a R
 runbooks for the jobs that fail at night. The codebase grew from one in-house engineer to many,
 and the parts that aged best are the ones where several people felt they owned them.
 
-## What's next
+## What came next
 
-A new job in the new year, and I expect a lot more of what the last year was slowly turning into:
-services, queues, and the question "what happens when this other thing is down?" More on that here.
+A new job in 2018, and a lot more of what that last year was slowly turning into: services, queues, and the question "what happens when this other thing is down?"
 
 Gracias, Barcelona.

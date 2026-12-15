@@ -13,7 +13,7 @@ tags = ["devops", "aws", "terraform", "packer", "ansible", "infrastructure"]
 
 +++
 
-Over the past months I spent a lot of my time on the operations side at work. The main change was
+In 2017 I spent a lot of my time on the operations side at HolaLuz. The main change was
 going from servers that we configure in place to servers that we **never change after they start**.
 If something needs to change, we build a new image and replace the server.
 

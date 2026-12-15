@@ -18,7 +18,7 @@ There is a standard for this, **IMS QTI** (Question and Test Interoperability), 
 what most tools speak. Using it means authors can bring content from other tools, and our tests
 are not locked into our own database schema.
 
-The last few weeks I built a proof of concept: load a QTI test, step through it, submit answers,
+In autumn 2018 I built a proof of concept: load a QTI test, step through it, submit answers,
 get a score. Here's what I learned.
 
 ## What QTI looks like
@@ -115,5 +115,4 @@ It's deliberately ugly inside, and only supports single-choice interactions for 
 answer one question: can we build our delivery engine on JQTI+ instead of writing our own? The
 answer is yes.
 
-Next step is making it something you could actually run for more than one user at a time, which, as
-I'll write about soon, the first version very much wasn't.
+Next step is making it something you could actually run for more than one user at a time, which, as the next post describes, the first version very much wasn't.

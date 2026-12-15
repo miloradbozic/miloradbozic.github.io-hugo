@@ -1,6 +1,6 @@
 +++
 title = "Exams over satellite internet: designing for the worst network you can imagine"
-description = "First notes from a new job: online assessments for seafarers, taken on board ships with slow, expensive and unreliable connections"
+description = "Online assessments for seafarers, taken on board ships with slow, expensive and unreliable connections"
 date = "2018-05-20T20:00:00+02:00"
 menu = ""
 draft = false
@@ -13,7 +13,7 @@ tags = ["distributed-systems", "offline-first", "architecture", "networking"]
 
 +++
 
-New year, new job. I'm now at [Videotel](https://www.videotel.com), working on the platform that
+In 2018 I joined [Videotel](https://www.videotel.com) to work on the platform that
 the maritime industry uses for training and assessment of seafarers. Crew members take tests when
 they apply for a job, and they take training and assessments **on board**, while the ship is at sea.
 
@@ -40,8 +40,7 @@ certification.
 
 ## What this means for the design
 
-We are starting to plan a new version of the assessment platform, and the network shapes almost
-every decision. My working list so far:
+In 2018 we were starting to plan a new version of the assessment platform, and the network shaped almost every decision. My working list at the time:
 
 **1. Load once, then work locally.** When the assessment starts, the client should get everything
 it needs for the whole test in as few requests as possible: questions, media, the rules. After that,
@@ -58,7 +57,7 @@ need to notice.
 **4. Every write must be safe to repeat.** If the client sends an answer and the connection drops
 before the response arrives, it doesn't know if the server got it. It will send it again. The
 server must accept the same answer twice without counting it twice. (I [learned this one on
-queues](/blog/invoice-fan-out-sqs/) last year, and it turns out a flaky network is just another
+queues](/blog/invoice-fan-out-sqs/) the year before, and it turns out a flaky network is just another
 way to get at-least-once delivery.)
 
 **5. The server decides what counts.** Offline-friendly doesn't mean the client is trusted. Scoring,
@@ -66,7 +65,7 @@ time limits and "is this attempt still open" stay on the server. The client coll
 server judges them when they arrive.
 
 **6. Measure on a bad network, not in the office.** Chrome's network throttling with high latency
-and packet loss is now part of how we test. It's humbling.
+and packet loss became part of how we tested. It's humbling.
 
 ## Why I like this problem
 
@@ -75,4 +74,4 @@ distributed systems problem you can read about, partial failure, retries, duplic
 request arrive?", shows up between one browser and one server, just because there's a satellite
 in the middle.
 
-I'll write more as we build it.
+

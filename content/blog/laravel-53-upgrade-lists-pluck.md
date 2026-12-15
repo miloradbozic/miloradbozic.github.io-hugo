@@ -13,8 +13,7 @@ tags = ["php", "laravel", "upgrade"]
 
 +++
 
-As promised in the last post, here are some notes from the Laravel 5.3 upgrade we did on the
-customer portal at work. The codebase is almost two years old, has grown three separate
+These are notes from the Laravel 5.3 upgrade we did on the customer portal at HolaLuz in early 2017. The codebase was almost two years old, had grown three separate
 "apps" (customer area, back-office, partner tools) on subdomains, and was started on Laravel 5.0.
 So not a huge app, but big enough that "just run the tests" is not the whole story.
 

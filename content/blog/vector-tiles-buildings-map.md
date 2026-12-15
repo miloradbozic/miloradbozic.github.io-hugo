@@ -13,12 +13,12 @@ tags = ["nodejs", "typescript", "maps", "postgis", "performance"]
 
 +++
 
-A change of scene: I'm now at Brightmarbles, working on Savills Maps, a mapping product for
+In 2021 I joined Brightmarbles to work on Savills Maps, a mapping product for
 **Savills**, the real-estate company. Think a city map where every building is a shape you can click,
 with data about it: ownership, use, size, deals. Node.js and TypeScript on the backend, React on the
 front.
 
-After years of exams and queues it's a very different kind of data, and the first lesson was about
+After years of exams and queues it was a very different kind of data, and the first lesson was about
 volume.
 
 ## The naive version

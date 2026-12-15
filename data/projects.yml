@@ -7,7 +7,7 @@ source:
 
   - icon: fa fa-github
     name: marionet
-    description: Testbed for fully agentic solutions. An MCP-based agent with shell, filesystem and browser access, governed by a permission-policy engine and a per-client Docker sandbox with default-deny egress.
+    description: Testbed for fully agentic solutions. An MCP-based agent with shell, filesystem and browser access, governed by a permission-policy engine.
     url: https://github.com/miloradbozic/marionet
 
   - icon: fa fa-cog

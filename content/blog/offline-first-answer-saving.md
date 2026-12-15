@@ -13,11 +13,10 @@ tags = ["distributed-systems", "offline-first", "javascript", "idempotency"]
 
 +++
 
-Back in May I wrote about [what satellite internet on a ship means](/blog/exams-over-satellite-internet/)
-for an online exam. The rule I cared about most was: **never lose an answer**. The connection can go
+An [earlier post](/blog/exams-over-satellite-internet/) covers what satellite internet on a ship means for an online exam. The rule I cared about most was: **never lose an answer**. The connection can go
 away at any point, for minutes, and the person taking the test should be able to keep going.
 
-This is how we're approaching it. Not finished, but the shape is clear.
+This is how we approached it.
 
 ## Step 1: load the whole test up front
 

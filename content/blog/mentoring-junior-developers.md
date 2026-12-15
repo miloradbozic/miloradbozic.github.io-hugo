@@ -13,7 +13,7 @@ tags = ["mentoring", "teams", "code-review", "career"]
 
 +++
 
-For most of this year I've been mentoring two junior developers on our team. I had done bits of
+For most of 2021 I mentored two junior developers on our team at Brightmarbles. I had done bits of
 this before, a code review here, an explanation there, but never as an actual responsibility for
 someone's growth. Here's what I think worked, and what I'd do differently.
 

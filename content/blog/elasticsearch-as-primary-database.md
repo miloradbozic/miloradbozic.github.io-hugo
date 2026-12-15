@@ -13,12 +13,12 @@ tags = ["distributed-systems", "elasticsearch", "databases", "consistency"]
 
 +++
 
-Two years ago I [used Elasticsearch as a read model](/blog/elasticsearch-read-model-from-replica/):
+At HolaLuz I [used Elasticsearch as a read model](/blog/elasticsearch-read-model-from-replica/):
 MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt
-it. On the platform I work on now, Elasticsearch **is** the truth. Users, content, results: the
-primary store for a lot of the data is an Elasticsearch cluster.
+it. At Videotel, Elasticsearch **was** the truth. Users, content, results: the
+primary store for a lot of the data was an Elasticsearch cluster.
 
-It wasn't my decision, and I'm not going to argue it was right or wrong. It works. But it's a very
+It wasn't my decision, and I'm not going to argue it was right or wrong. It worked. But it's a very
 different database from the ones most of us learned on, and the problems come exactly from treating
 it like one of those. Here's my list.
 
@@ -48,8 +48,7 @@ So you design for it:
 - Put things that must change together **in the same document**. Denormalize more than you're
   comfortable with.
 - When you can't, make the multi-step operation **safe to re-run** from any point, and write the steps
-  in an order where a half-finished state is harmless. (Same idea as the [queue jobs at my last
-  job](/blog/invoice-fan-out-sqs/): the unit of failure has to be something you can retry.)
+  in an order where a half-finished state is harmless. (Same idea as the [queue jobs at HolaLuz](/blog/invoice-fan-out-sqs/): the unit of failure has to be something you can retry.)
 
 ## 3. Versions instead of locks
 
@@ -67,7 +66,7 @@ PUT /attempts/_doc/42?version=7
 
 If someone else wrote in between, you get a `409 Conflict`. Then you read again, apply your change
 again, and retry. We wrapped this in a small helper so nobody does a blind read-modify-write by
-accident. (Elasticsearch is moving this to sequence numbers, `if_seq_no` and `if_primary_term`, same
+accident. (Later Elasticsearch versions moved this to sequence numbers, `if_seq_no` and `if_primary_term`, same
 idea.)
 
 ## 4. The mapping is (almost) forever

@@ -4,6 +4,7 @@ description = "Durable queues, publisher confirms, delayed retries via TTL and d
 date = "2019-07-14T19:00:00+02:00"
 menu = ""
 draft = false
+note = "Technique overview written in 2026, not a production story."
 featured = false
 share = true
 comments = true
@@ -13,12 +14,12 @@ tags = ["distributed-systems", "rabbitmq", "messaging", "spring-boot", "java"]
 
 +++
 
-When a seafarer finishes an assessment, several things have to happen: the result is scored and
+Take an assessment platform as an example. When someone finishes an assessment, several things have to happen: the result is scored and
 stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is
 generated. None of that should make the person wait, and none of it should fail because one of those
 systems is having a bad day.
 
-So "attempt finished" is an **event** on RabbitMQ, and each of those things is a consumer. The
+A natural design is to make "attempt finished" an **event** on RabbitMQ, with each of those things as a consumer. The
 setup is simple to start with. Making it reliable takes a few more pieces, so here they are in one
 place.
 
@@ -48,7 +49,7 @@ rabbitTemplate.setConfirmCallback((correlation, ack, cause) -> {
 
 There's still a gap: if you save to the database and then publish, the service can die in between.
 The proper fix is a transactional outbox (save the event in the same transaction as the data, publish
-from there). We do that for the events that matter most.
+from there). It is worth doing for the events that matter most.
 
 ## 2. Ack after the work, not before
 
@@ -64,8 +65,8 @@ Every event carries a unique id. Consumers record the ids they have handled, or 
 operation naturally idempotent: "set the result of attempt 42 to 85%" is safe to run twice, "add 85 to
 the total" is not.
 
-This is the same rule I keep writing about, [for queues](/blog/invoice-fan-out-sqs/) and [for flaky
-networks](/blog/offline-first-answer-saving/). I'm starting to think it's the only rule.
+This is the same rule as [for queues](/blog/invoice-fan-out-sqs/) and [for flaky
+networks](/blog/offline-first-answer-saving/). It may be the only rule.
 
 ## 4. Retry later, not right now
 

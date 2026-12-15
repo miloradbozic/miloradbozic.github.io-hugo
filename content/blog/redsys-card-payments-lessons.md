@@ -13,14 +13,13 @@ tags = ["php", "laravel", "payments", "redsys"]
 
 +++
 
-Over the last couple of months at [HolaLuz](https://www.holaluz.com) I worked on letting
+In late 2016 at [HolaLuz](https://www.holaluz.com) I worked on letting
 customers pay overdue electricity invoices by card, directly from the customer area and from
 our internal back-office tool. In Spain this almost always means **Redsys**, the payment gateway
 behind most bank "TPV virtual" contracts.
 
 The integration itself is not complicated, and there are decent PHP libraries for it. But a few
-things only became clear once real money started moving, so I'm writing them down while I
-still remember.
+things only became clear once real money started moving.
 
 ## How the flow works
 
@@ -150,5 +149,4 @@ The fake returns predictable data, tests use it, and the real class never contai
 - New order number per attempt, same invoice reference.
 - Fakes go behind interfaces, not above the real code.
 
-Next time I'll probably write about the Laravel 5.3 upgrade we are planning, which I'm sure will
-give me something to complain about.
+

@@ -4,6 +4,7 @@ description = "The JVM inside a container limit, readiness versus liveness, and 
 date = "2019-10-20T18:00:00+02:00"
 menu = ""
 draft = false
+note = "Technique overview written in 2026, not a production story."
 featured = false
 share = true
 comments = true
@@ -13,7 +14,7 @@ tags = ["kubernetes", "spring-boot", "java", "devops", "distributed-systems"]
 
 +++
 
-Our Spring Boot services run on Kubernetes now. Getting a jar into a container and a container into
+Getting a Spring Boot jar into a container and a container into
 a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are
 easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
 
@@ -55,7 +56,7 @@ The mistake is using the same check for both, especially a check that includes d
 liveness checks the database and the database is slow for a minute, Kubernetes restarts *every* pod of
 the service at once. Now you have a database problem and an outage.
 
-Our rule:
+A rule that works:
 
 - Liveness: the process is up and can answer an HTTP request. Nothing else.
 - Readiness: the app has finished starting and can do its job, which may include its critical
@@ -100,9 +101,7 @@ lifecycle:
 terminationGracePeriodSeconds: 40
 ```
 
-**Finish in-flight requests** instead of dropping them when the JVM shuts down. Spring Boot doesn't do
-this out of the box with embedded Tomcat at the moment, so we have a small shutdown hook that stops
-accepting new connections and waits for running requests to finish, up to a timeout.
+**Finish in-flight requests** instead of dropping them when the JVM shuts down. Before Spring Boot 2.3 this needed a small shutdown hook that stops accepting new connections and waits for running requests to finish, up to a timeout. From 2.3 on, `server.shutdown=graceful` does it.
 
 For queue consumers, "politely" means stop taking new messages, finish (and ack) the current one, then
 exit. Anything not acked goes back to the queue, which is fine as long as [consumers are
@@ -113,7 +112,7 @@ idempotent](/blog/rabbitmq-retries-dead-letters/).
 The same image goes to every environment. Configuration comes from ConfigMaps and Secrets as
 environment variables, which Spring Boot picks up without any extra code
 (`SPRING_DATASOURCE_URL` becomes `spring.datasource.url`). It's the [immutable image
-idea](/blog/immutable-servers-packer-ansible-terraform/) from two years ago, just with containers
+idea](/blog/immutable-servers-packer-ansible-terraform/), just with containers
 instead of AMIs.
 
 ## 5. Logs to stdout, with a request id

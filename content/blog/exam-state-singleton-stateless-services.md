@@ -13,7 +13,7 @@ tags = ["distributed-systems", "java", "spring-boot", "keycloak", "lti"]
 
 +++
 
-In the [last post](/blog/qti-21-java-jqtiplus/) I described a proof of concept that runs QTI tests
+The [previous post](/blog/qti-21-java-jqtiplus/) describes a proof of concept that runs QTI tests
 with JQTI+ behind a Spring Boot REST API. It worked great in the demo. Then two of us opened it in
 two browsers at the same time, and we were both answering *the same* test. When I clicked "next",
 my colleague's question changed.

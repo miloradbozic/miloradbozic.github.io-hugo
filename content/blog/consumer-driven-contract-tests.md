@@ -118,7 +118,7 @@ The consumer's test talks to a WireMock server that behaves exactly as the contr
 - It's not free: someone has to own the contracts, and the stubs have to be published and versioned.
 
 It also works for messaging, by the way: a contract can say "when this happens, this message is
-published to that exchange with these fields", which for [our RabbitMQ events](/blog/rabbitmq-retries-dead-letters/)
+published to that exchange with these fields", which for [RabbitMQ events](/blog/rabbitmq-retries-dead-letters/)
 is exactly the kind of interface nobody writes down otherwise.
 
 ## Why it's a distributed systems topic
