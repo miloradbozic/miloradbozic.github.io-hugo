@@ -10,7 +10,7 @@ comments = true
 slug = "zero-knowledge-proofs-five-puzzles"
 author = "Milorad Bozic"
 tags = ["zero-knowledge", "cryptography", "puzzles", "explainer"]
-note = "Retrospective: written in 2026 about a meetup talk I heard around 2021. The year is from memory."
+note = "Retrospective: written in 2026 about a meetup talk I heard around 2021."
 
 +++
 
