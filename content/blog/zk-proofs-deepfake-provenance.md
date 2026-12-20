@@ -23,6 +23,9 @@ a small version of it on audio from my own music. Short version: the published p
 (I reproduced none of them), my laptop could not produce a single proof, and in my own use case a timestamp would do
 most of the work.
 
+If zero-knowledge proofs are new to you, [five small puzzles](/blog/zero-knowledge-proofs-five-puzzles/) explain the
+idea without any math.
+
 ## Why detection is not enough
 
 A 2025 benchmark, Deepfake-Eval-2024 ([arXiv 2503.02857](https://arxiv.org/abs/2503.02857)), tested models trained
