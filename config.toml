@@ -7,7 +7,7 @@ theme = "hugo-sustain"
   avatar = "img/profile.png"
   author = "Milorad Bozic"
   description = "Backend engineering notes: distributed systems, Go, PHP, TypeScript and whatever I'm breaking this month"
-  custom_css = []
+  custom_css = ["css/tables.css"]
   custom_js  = []
 
 [params.social]

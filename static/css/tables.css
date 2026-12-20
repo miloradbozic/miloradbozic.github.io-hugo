@@ -1,0 +1,4 @@
+/* Posts with results tables: room between columns, a rule under the header, numbers right-aligned by the author */
+.blogpost table { border-collapse: collapse; margin: 1em 0 0.4em; }
+.blogpost table th, .blogpost table td { padding: 4px 14px 4px 0; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+.blogpost table th { border-bottom: 2px solid #ccc; text-align: left; }
