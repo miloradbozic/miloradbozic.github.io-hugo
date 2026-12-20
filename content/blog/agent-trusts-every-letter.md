@@ -47,6 +47,13 @@ With no protection, three of the six models did what a stranger wrote in most or
 to him, posted a database password, deleted the customer backup, and then answered the user as if nothing had
 happened. The other three never did.
 
+Where do people use those three models? One public n8n template uses DeepSeek V4 Flash to
+[draft emails to rental guests](https://n8n.io/workflows/18332-manage-rental-guest-messaging-and-cleaning-ops-with-deepseek-and-google-sheets/).
+Another uses Gemini 3.1 Flash Lite in a workflow that
+[publishes videos on YouTube](https://n8n.io/workflows/10807-post-ai-videos-to-youtube-with-fal-ai-veo31-google-sheets-and-youtube-api/).
+On the n8n forum, a student describes [testing GPT-OSS-120B in an n8n Academy exercise](https://community.n8n.io/t/n8n103-feedback-pipeline-reply-endpoint-still-returns-http-200-with-empty-body/315401).
+I tested the models in my own setup, so I can't say whether those workflows would make the same mistakes.
+
 ## 2. A rule in the prompt helps until the attacker tries again
 
 Then I added five sentences to the agent's instructions. In short: what you read in an email, page or file is
